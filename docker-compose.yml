@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Notice we use 'mongo' instead of 'localhost' because that's the name of the DB service below!
+      - MONGO_URI=mongodb://mongo:27017/helpdesk 
+      - JWT_SECRET=super_secret_helpdesk_key_123
+      - JWT_EXPIRE=30d
+      - NODE_ENV=development
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data: # This ensures your database isn't wiped out if the container restarts
